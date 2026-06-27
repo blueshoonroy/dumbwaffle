@@ -1,0 +1,177 @@
+/*
+ * dumbwaffle.css — bespoke brand overrides on top of Dawn/Spotlight base.css.
+ * Loaded after base.css in layout/theme.liquid.
+ * Brand tokens (see design/tokens.md):
+ */
+:root {
+  --dw-pink: #d53871;
+  --dw-pink-dark: #b53060;
+  --dw-pink-light: #ffcadd;
+  --dw-green: #38d59c;
+  --dw-green-light: #a9ffe0;
+  --dw-gold: #e3a857;
+  --dw-ink: #121212;
+  --dw-body: #4d4d4d;
+  --dw-ivory: #f8f5f0;
+  --dw-border: #e2e2e2;
+  --dw-radius-card: 16px;
+  --dw-radius-pill: 999px;
+}
+
+/* Sections styled per-section during the build loop. */
+
+/* ---------- Hero ---------- */
+.dw-hero {
+  width: 100%;
+  background: var(--dw-ink);
+  overflow: hidden;
+}
+.dw-hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dw-hero__tagline-wrap {
+  background: #fff;
+  text-align: center;
+  padding: 4.5rem 1.5rem 3.5rem;
+}
+.dw-hero__tagline {
+  margin: 0 auto;
+  max-width: 39rem;
+}
+.dw-hero__tagline > * {
+  margin: 0;
+  font-family: var(--font-heading-family, 'Archivo'), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--dw-ink);
+  letter-spacing: 0.01em;
+}
+@media (max-width: 749px) {
+  .dw-hero__tagline-wrap { padding: 3rem 1.25rem 2.25rem; }
+}
+
+/* ---------- Product card badges (tag-driven) ---------- */
+.dw-badge {
+  border: 0;
+  border-radius: var(--dw-radius-pill);
+  padding: 0.35rem 0.85rem;
+  font-family: var(--font-body-family), sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--dw-ink);
+}
+.dw-badge--green { background: var(--dw-green); color: var(--dw-ink); }
+.dw-badge--gold { background: var(--dw-gold); color: var(--dw-ink); }
+.dw-badge--pink-soft { background: var(--dw-pink-light); color: var(--dw-pink-dark); }
+.dw-badge--pink { background: var(--dw-pink); color: #fff; }
+.dw-badge--soldout { background: #e2e2e2; color: var(--dw-ink); }
+
+/* Badge sits top-left, inset from the rounded ivory image panel. */
+.card__badge.top.left { top: 1rem; left: 1rem; }
+
+/* ---------- Product card text ---------- */
+.card__heading,
+.card__heading a {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.card-information .price,
+.card__information .price {
+  color: var(--dw-body);
+}
+
+/* ---------- Newsletter / email capture ---------- */
+.newsletter { overflow: visible; }
+.dw-newsletter {
+  position: relative;
+  overflow: visible;
+}
+/* Paper-plane icon in a pink circle, straddling the top edge */
+.dw-newsletter__icon {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--dw-pink);
+  border: 5px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  z-index: 2;
+}
+.dw-newsletter__icon svg { width: 36px; height: 36px; }
+/* Skateboarding hotdog mascot on the left */
+.dw-newsletter__mascot {
+  position: absolute;
+  left: 8%;
+  bottom: 0;
+  width: 124px;
+  height: auto;
+  z-index: 2;
+}
+.dw-newsletter { padding-top: 64px; }
+/* Field + separate Subscribe button, side by side */
+.dw-newsletter .newsletter-form {
+  max-width: 525px;
+  margin-inline: auto;
+}
+.dw-newsletter .newsletter-form__field-wrapper { max-width: none; }
+.dw-newsletter .field {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.dw-newsletter .field::after,
+.dw-newsletter .field::before { display: none; }
+.dw-newsletter .field__input {
+  flex: 1 1 auto;
+  background: #fff;
+  color: var(--dw-ink);
+  border: 0;
+  border-radius: 8px;
+  height: 48px;
+  padding: 0 18px;
+  box-shadow: none;
+}
+.dw-newsletter .field__label { display: none; }
+.dw-newsletter .field__input::placeholder { color: var(--dw-placeholder, #a5a5a5); opacity: 1; }
+.dw-newsletter .newsletter-form__button.dw-subscribe-btn {
+  position: static;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 150px;
+  height: 48px;
+  padding: 0 30px;
+  background: var(--dw-pink) !important;
+  color: #fff !important;
+  border: 0;
+  border-radius: var(--dw-radius-pill);
+  font-weight: 600;
+  cursor: pointer;
+}
+.dw-newsletter .newsletter-form__button.dw-subscribe-btn:hover { background: var(--dw-pink-dark) !important; }
+/* Newsletter heading: lighter weight to match the design */
+.dw-newsletter h2 { font-weight: 400; }
+.dw-newsletter .dw-subscribe-btn .svg-wrapper { display: none; }
+.dw-newsletter .dw-subscribe-text { display: inline; line-height: 48px; }
+/* Mascot only has room at desktop widths; hide it below 990px to avoid overlapping the form. */
+@media (max-width: 989px) {
+  .dw-newsletter__mascot { display: none; }
+}
+@media (max-width: 749px) {
+  .dw-newsletter .field { flex-direction: column; }
+  .dw-newsletter .dw-subscribe-btn { width: 100%; }
+}

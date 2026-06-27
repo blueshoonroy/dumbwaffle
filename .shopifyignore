@@ -1,0 +1,15 @@
+# Non-theme files — keep shopify theme dev / push from uploading these.
+# Editor atomic-write temp files (these were 500-ing the dev server):
+*.tmp
+*.tmp.*
+
+# Build/verify harness and design references (not part of the theme):
+tools/
+design/
+my-agent/
+.git/
+.claude/
+node_modules/
+*.md
+.gitignore
+.env

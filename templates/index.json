@@ -9,20 +9,11 @@
  */
 {
   "sections": {
-    "image_banner_dqD9M4": {
-      "type": "image-banner",
+    "dw_hero": {
+      "type": "dw-hero",
       "settings": {
-        "image": "shopify://shop_images/Home_page_bg_image_51e4bbe7-6b56-4eff-9196-aeb7dcc8d5ba.png",
-        "image_overlay_opacity": 0,
-        "image_height": "small",
-        "desktop_content_position": "middle-center",
-        "show_text_box": true,
-        "desktop_content_alignment": "center",
-        "color_scheme": "",
-        "image_behavior": "none",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": true,
-        "show_text_below": true
+        "tagline": "<p>Because you are what you wear. Or whatever they say.</p>",
+        "color_scheme": "scheme-4"
       }
     },
     "featured_collection": {
@@ -31,14 +22,14 @@
         "title": "Comfortable T-Shirts",
         "heading_size": "h2",
         "description": "<p>Nobody wants to see your nipples.</p>",
-        "show_description": false,
+        "show_description": true,
         "description_style": "body",
         "collection": "t-shirts",
         "products_to_show": 4,
         "columns_desktop": 4,
         "full_width": false,
         "show_view_all": true,
-        "view_all_style": "outline",
+        "view_all_style": "solid",
         "enable_desktop_slider": false,
         "color_scheme": "scheme-1",
         "image_ratio": "square",
@@ -59,13 +50,13 @@
         "title": "Soft Ass Hoodies",
         "heading_size": "h2",
         "description": "<p>Softer than your rap style.</p>",
-        "show_description": false,
+        "show_description": true,
         "description_style": "body",
         "collection": "hoodies",
         "products_to_show": 4,
         "columns_desktop": 4,
         "full_width": false,
-        "show_view_all": true,
+        "show_view_all": false,
         "view_all_style": "solid",
         "enable_desktop_slider": false,
         "color_scheme": "",
@@ -87,13 +78,13 @@
         "title": "Sweatshirts",
         "heading_size": "h2",
         "description": "<p>Like hoodies, without a hood.</p>",
-        "show_description": false,
+        "show_description": true,
         "description_style": "body",
         "collection": "sweathshirts",
         "products_to_show": 4,
         "columns_desktop": 4,
         "full_width": false,
-        "show_view_all": true,
+        "show_view_all": false,
         "view_all_style": "solid",
         "enable_desktop_slider": false,
         "color_scheme": "",
@@ -115,7 +106,7 @@
         "title": "Hey Ladies!",
         "heading_size": "h2",
         "description": "<p>Shirts for ladies, or anyone really.</p>",
-        "show_description": false,
+        "show_description": true,
         "description_style": "body",
         "collection": "womens-t-shirts",
         "products_to_show": 4,
@@ -139,7 +130,7 @@
     }
   },
   "order": [
-    "image_banner_dqD9M4",
+    "dw_hero",
     "featured_collection",
     "featured_collection_6RNK6a",
     "featured_collection_tnarUP",

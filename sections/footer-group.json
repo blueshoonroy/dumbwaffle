@@ -38,7 +38,7 @@
         "email_form_R7kMq6"
       ],
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-3",
         "full_width": true,
         "padding_top": 40,
         "padding_bottom": 52
@@ -50,12 +50,28 @@
         "brand-information": {
           "type": "brand_information",
           "settings": {
-            "show_social": true
+            "show_social": false
+          }
+        },
+        "menu_main": {
+          "type": "link_list",
+          "settings": {
+            "heading": "",
+            "menu": "footer"
+          }
+        },
+        "menu_legal": {
+          "type": "link_list",
+          "settings": {
+            "heading": "",
+            "menu": "footer-legal"
           }
         }
       },
       "block_order": [
-        "brand-information"
+        "brand-information",
+        "menu_main",
+        "menu_legal"
       ],
       "settings": {
         "color_scheme": "scheme-1",

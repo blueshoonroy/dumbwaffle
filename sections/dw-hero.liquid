@@ -1,0 +1,57 @@
+{{ 'dumbwaffle.css' | asset_url | stylesheet_tag }}
+
+<div class="dw-hero color-{{ section.settings.color_scheme }}">
+  {%- if section.settings.image != blank -%}
+    <img
+      src="{{ section.settings.image | image_url: width: 2880 }}"
+      srcset="{{ section.settings.image | image_url: width: 1440 }} 1440w, {{ section.settings.image | image_url: width: 2880 }} 2880w"
+      sizes="100vw"
+      alt="{{ section.settings.image.alt | escape }}"
+      width="2880"
+      height="1200"
+      class="dw-hero__img"
+      {% if section.index > 1 %}loading="lazy"{% else %}fetchpriority="high"{% endif %}
+    >
+  {%- else -%}
+    <img src="{{ 'dw-hero-full.png' | asset_url }}" alt="" width="2880" height="1200" class="dw-hero__img">
+  {%- endif -%}
+</div>
+
+{%- if section.settings.tagline != blank -%}
+  <div class="dw-hero__tagline-wrap">
+    <div class="dw-hero__tagline">{{ section.settings.tagline }}</div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Dumb Waffle hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image",
+      "info": "Defaults to the bundled Dumb Waffle hero if left empty."
+    },
+    {
+      "type": "richtext",
+      "id": "tagline",
+      "label": "Tagline (below hero)",
+      "default": "<p>Because you are what you wear. Or whatever they say.</p>"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dumb Waffle hero"
+    }
+  ]
+}
+{% endschema %}

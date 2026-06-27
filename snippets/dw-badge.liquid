@@ -1,0 +1,35 @@
+{%- comment -%}
+  Dumb Waffle card badge.
+  Renders a single pill badge for a product card, in priority order:
+    1. Sold out
+    2. Custom badge from a product tag `badge:<Label>` (e.g. badge:Best Seller, badge:New, badge:Limited)
+    3. Automatic Sale badge (compare-at price)
+  Color is chosen by label keyword:
+    new / best seller -> green   |   limited -> pink   |   sale / anything else -> gold fallback
+  Accepts: card_product (required)
+{%- endcomment -%}
+{%- liquid
+  assign dw_label = ''
+  for tag in card_product.tags
+    if tag contains 'badge:'
+      assign dw_label = tag | remove_first: 'badge:' | strip
+      break
+    endif
+  endfor
+  assign dw_key = dw_label | downcase
+  assign dw_variant = 'gold'
+  if dw_key contains 'new' or dw_key contains 'best'
+    assign dw_variant = 'green'
+  elsif dw_key contains 'limited'
+    assign dw_variant = 'pink-soft'
+  elsif dw_key contains 'sale'
+    assign dw_variant = 'pink'
+  endif
+-%}
+{%- if card_product.available == false -%}
+  <span class="badge dw-badge dw-badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+{%- elsif dw_label != blank -%}
+  <span class="badge dw-badge dw-badge--{{ dw_variant }}">{{ dw_label }}</span>
+{%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
+  <span class="badge dw-badge dw-badge--pink">{{ 'products.product.on_sale' | t }}</span>
+{%- endif -%}

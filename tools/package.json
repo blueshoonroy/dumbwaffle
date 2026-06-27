@@ -1,0 +1,12 @@
+{
+  "name": "dumbwaffle-theme-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Screenshot + visual-diff harness for the Dumb Waffle theme build loop",
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  }
+}
