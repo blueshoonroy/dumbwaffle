@@ -4,12 +4,10 @@
 *.tmp.*
 
 # Build/verify harness and design references (not part of the theme):
-tools/
-design/
-my-agent/
-.git/
-.claude/
-node_modules/
+tools/**
+design/**
+my-agent/**
+node_modules/**
 *.md
 .gitignore
 .env
