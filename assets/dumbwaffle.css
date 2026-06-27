@@ -122,10 +122,13 @@
 .dw-newsletter { padding-top: 64px; }
 /* Field + separate Subscribe button, side by side */
 .dw-newsletter .newsletter-form {
-  max-width: 525px;
+  max-width: 560px;
   margin-inline: auto;
 }
-.dw-newsletter .newsletter-form__field-wrapper { max-width: none; }
+.dw-newsletter .newsletter-form__field-wrapper {
+  max-width: none !important;
+  width: 100%;
+}
 .dw-newsletter .field {
   display: flex;
   align-items: stretch;
