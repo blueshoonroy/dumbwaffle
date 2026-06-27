@@ -5,7 +5,7 @@
     2. Custom badge from a product tag `badge:<Label>` (e.g. badge:Best Seller, badge:New, badge:Limited)
     3. Automatic Sale badge (compare-at price)
   Color is chosen by label keyword:
-    new / best seller -> green   |   limited -> pink   |   sale / anything else -> gold fallback
+    new -> green   |   limited -> pink (soft)   |   sale -> pink (solid)   |   best seller / anything else -> gold
   Accepts: card_product (required)
 {%- endcomment -%}
 {%- liquid
@@ -18,7 +18,7 @@
   endfor
   assign dw_key = dw_label | downcase
   assign dw_variant = 'gold'
-  if dw_key contains 'new' or dw_key contains 'best'
+  if dw_key contains 'new'
     assign dw_variant = 'green'
   elsif dw_key contains 'limited'
     assign dw_variant = 'pink-soft'

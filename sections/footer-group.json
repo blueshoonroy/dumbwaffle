@@ -59,19 +59,11 @@
             "heading": "",
             "menu": "footer"
           }
-        },
-        "menu_legal": {
-          "type": "link_list",
-          "settings": {
-            "heading": "",
-            "menu": "footer-legal"
-          }
         }
       },
       "block_order": [
         "brand-information",
-        "menu_main",
-        "menu_legal"
+        "menu_main"
       ],
       "settings": {
         "color_scheme": "scheme-1",
@@ -82,8 +74,8 @@
         "enable_country_selector": true,
         "enable_language_selector": true,
         "payment_enable": true,
-        "show_policy": true,
-        "margin_top": 0,
+        "show_policy": false,
+        "margin_top": 80,
         "padding_top": 56,
         "padding_bottom": 52
       }

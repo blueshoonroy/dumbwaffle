@@ -114,7 +114,7 @@
 .dw-newsletter__mascot {
   position: absolute;
   left: 8%;
-  bottom: 0;
+  bottom: 15px;
   width: 124px;
   height: auto;
   z-index: 2;
@@ -167,6 +167,18 @@
 .dw-newsletter h2 { font-weight: 400; }
 .dw-newsletter .dw-subscribe-btn .svg-wrapper { display: none; }
 .dw-newsletter .dw-subscribe-text { display: inline; line-height: 48px; }
+/* ---------- Footer ---------- */
+/* Logo left; the footer menu flows into two columns (design has 2 link columns). */
+@media (min-width: 990px) {
+  .footer .footer-block--menu .footer-block__details-content {
+    column-count: 2;
+    column-gap: 64px;
+  }
+  .footer .footer-block--menu .footer-block__details-content li {
+    break-inside: avoid;
+  }
+}
+
 /* Mascot only has room at desktop widths; hide it below 990px to avoid overlapping the form. */
 @media (max-width: 989px) {
   .dw-newsletter__mascot { display: none; }
